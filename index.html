@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jazz Gym</title>
+<meta name="claude:search" content="A jazz improvisation practice app for piano and organ. Pick a form (a marabi loop, a 12-bar blues, a 2-5-1 or your own chart), a key and one rule, then solo over a backing band while an on-screen piano marks the notes to aim for. It records and replays takes, and tracks tunes from first listen to memory. Deep blue with a dotted cloth pattern and a coral accent.">
+<meta name="theme-color" content="#2536a8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header><b>Jazz Gym</b><nav aria-label="Sections"><a href="#gym">Gym</a><a href="#takes">Takes</a><a href="#tunes">Tunes</a></nav><span id="week"></span></header>
+
+<main id="gym">
+  <section class="stage">
+    <div class="wrap">
+      <div class="top"><p id="where"></p><div id="dots" aria-hidden="true"></div></div>
+      <div class="now"><p id="cue" aria-live="off"></p><div id="chord"></div><p class="nx">Next <b id="next"></b></p></div>
+      <div id="grid"></div>
+      <div id="piano" aria-label="On-screen piano"></div>
+      <p class="key-to"><i class="k1"></i><span id="k1t">aim for</span><i class="k2"></i><span id="k2t">pass through</span></p>
+      <div class="go"><button id="play">Play</button><p id="status"></p></div>
+    </div>
+  </section>
+  <section class="wrap setup">
+    <div class="rule">
+      <h2>Your one rule</h2>
+      <div id="cons" class="chips" role="group" aria-label="Constraint"></div>
+      <p id="how"></p><p id="organ" class="dim"></p><p id="drill"></p>
+    </div>
+    <fieldset id="lock">
+      <h2>The round</h2>
+      <label class="w2">Play over<select id="form"></select></label>
+      <label>Key<select id="tonic"></select></label>
+      <label>Feel<select id="feel"></select></label>
+      <label>Length<select id="mins"><option value="1">1 minute</option><option value="3">3 minutes</option><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="0">Until I stop</option></select></label>
+      <label>Record<select id="rec"><option value="notes">The notes I play</option><option value="mic">Microphone</option><option value="off">Nothing</option></select></label>
+      <label class="w2">Tempo <output id="bpmv"></output><span class="tempo"><button type="button" id="slower" aria-label="Slower">−</button><input id="bpm" type="range" min="50" max="240"><button type="button" id="faster" aria-label="Faster">+</button></span></label>
+      <label class="w2 tick"><input id="cycle" type="checkbox"><span id="cyclet"></span></label>
+    </fieldset>
+    <div class="rig">
+      <h2>Band and keyboard</h2>
+      <div id="mutes" class="chips" role="group" aria-label="Band parts"></div>
+      <button id="midi" class="line"></button>
+      <label class="tick"><input id="echo" type="checkbox"><span>Play my keyboard’s notes through the app. Leave this off if your keyboard has its own sound.</span></label>
+    </div>
+  </section>
+</main>
+
+<main id="takes" class="wrap page" hidden></main>
+<main id="tunes" class="wrap page" hidden></main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
