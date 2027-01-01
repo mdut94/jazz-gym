@@ -10,6 +10,8 @@ export const FORMS = [
       [c(0, '7', null, 2), c(9, '7b9', null, 2)], [c(2, 'm7', null, 2), c(7, '7', null, 2)]] },
   { id: '251', name: '2–5–1', about: 'The most common move in jazz, in four bars.', feel: 'swing', bpm: 108, beats: 4,
     bars: [[c(2, 'm7')], [c(7, '7')], [c(0, 'maj7')], [c(0, 'maj7')]] },
+  { id: '251m', name: 'Minor 2–5–1', about: 'The same move into a minor key.', feel: 'swing', bpm: 104, beats: 4, minor: true,
+    bars: [[c(2, 'm7b5')], [c(7, '7b9')], [c(0, 'm7')], [c(0, 'm7')]] },
 ];
 export const FEELS = { marabi: 'Marabi', swing: 'Swing', ballad: 'Slow, straight' };
 
