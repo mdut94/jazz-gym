@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jazz Gym</title>
-<meta name="claude:search" content="A jazz improvisation practice app for piano and organ. Pick a form (a marabi loop, a 12-bar blues, a 2-5-1 or your own chart), a key and one rule, then solo over a backing band while an on-screen piano marks the notes to aim for. It records and replays takes, and tracks tunes from first listen to memory. Deep blue with a dotted cloth pattern and a coral accent.">
+<meta name="claude:search" content="A jazz improvisation practice app for piano and organ. Pick a form (a marabi loop, a 12-bar blues, a major or minor 2-5-1 or your own chart), a key and one rule, then solo over a backing band while an on-screen piano marks the notes to aim for. It records and replays takes, keeps a vault of short licks that come back in new keys, and tracks tunes from first listen to memory. Deep blue with a dotted cloth pattern and a coral accent.">
 <meta name="theme-color" content="#2536a8">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-<header><b>Jazz Gym</b><nav aria-label="Sections"><a href="#gym">Gym</a><a href="#takes">Takes</a><a href="#tunes">Tunes</a></nav><span id="week"></span></header>
+<header><b>Jazz Gym</b><nav aria-label="Sections"><a href="#gym">Gym</a><a href="#licks">Licks</a><a href="#takes">Takes</a><a href="#tunes">Tunes</a></nav><span id="week"></span></header>
 
 <main id="gym">
   <section class="stage">
@@ -20,7 +20,7 @@
       <div class="top"><p id="where"></p><div id="dots" aria-hidden="true"></div></div>
       <div class="now"><p id="cue" aria-live="off"></p><div id="chord"></div><p class="nx">Next <b id="next"></b></p></div>
       <div id="grid"></div>
-      <div id="piano" aria-label="On-screen piano"></div>
+      <div id="piano" class="piano" aria-label="On-screen piano"></div>
       <p class="key-to"><i class="k1"></i><span id="k1t">aim for</span><i class="k2"></i><span id="k2t">pass through</span></p>
       <div class="go"><button id="play">Play</button><p id="status"></p></div>
     </div>
@@ -29,7 +29,7 @@
     <div class="rule">
       <h2>Your one rule</h2>
       <div id="cons" class="chips" role="group" aria-label="Constraint"></div>
-      <p id="how"></p><p id="organ" class="dim"></p><p id="drill"></p>
+      <p id="how"></p><p id="organ" class="dim"></p><p id="drill"></p><div id="lick" hidden><span id="lickt"></span><button id="lickx" class="line">Drop it</button></div>
     </div>
     <fieldset id="lock">
       <h2>The round</h2>
@@ -50,6 +50,7 @@
   </section>
 </main>
 
+<main id="licks" class="wrap page" hidden></main>
 <main id="takes" class="wrap page" hidden></main>
 <main id="tunes" class="wrap page" hidden></main>
 <script type="module" src="js/app.js"></script>
